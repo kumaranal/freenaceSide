@@ -9,6 +9,7 @@ import sections from "./src/lib/sections.json" with { type: "json" };
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  experimental: { agentUpgrade: "security" },
   async rewrites() {
     return Object.values(sections).map(([path]) => ({ source: `/${path}`, destination: "/" }));
   },

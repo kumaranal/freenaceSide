@@ -136,6 +136,36 @@ export function Icon({
           <path d="M4 14v-4M8 18V6M12 15V9M16 20V4M20 13v-2" />
         </svg>
       );
+    case "video":
+      return (
+        <svg {...p}>
+          <rect x="3" y="6" width="13" height="12" rx="2" />
+          <path d="m16 10 5-3v10l-5-3" />
+        </svg>
+      );
+    case "target":
+      return (
+        <svg {...p}>
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="5" />
+          <circle cx="12" cy="12" r="1" />
+        </svg>
+      );
+    case "factory":
+      return (
+        <svg {...p}>
+          <path d="M3 21V10l5 3V10l5 3V6h3l1 7h4v8z" />
+          <path d="M7 17h2M12 17h2M17 17h1" />
+        </svg>
+      );
+    case "rocket":
+      return (
+        <svg {...p}>
+          <path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2" />
+          <path d="M9 15 6 12c2-5 6-9 14-9 0 8-4 12-9 14z" />
+          <circle cx="14.5" cy="9.5" r="1.5" />
+        </svg>
+      );
     case "leaf":
       return (
         <svg {...p}>

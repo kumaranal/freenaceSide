@@ -9,25 +9,31 @@ export const site = {
   ),
   email: "admin@choyoni.com",
   phone: "+91 7602003397",
-  title: "Software, LMS, Onboarding and AI Solutions for Business",
+  title:
+    "Digital, Media & Influencer Marketing, plus Software for Growing Businesses",
   description:
-    "One team for the digital tools your business needs: custom software, LMS platforms, onboarding tools, practical AI, business automation, IoT and digital marketing. Fair pricing and support that doesn't end at launch.",
+    "Digital, media and influencer marketing for small companies, startups and manufacturers: social media, content, video, ads and influencer campaigns that bring real customers. Plus custom software, LMS, onboarding and AI when you are ready to run smarter.",
   ogDescription:
-    "Custom software, learning platforms, onboarding tools and practical AI to help your business work smarter and grow, all under one umbrella.",
+    "Influencer campaigns, social media, content and ads that get small businesses seen and chosen. Plus software and AI for manufacturers and non-IT startups.",
   keywords: [
-    "software solutions",
+    "digital marketing agency",
+    "influencer marketing",
+    "influencer marketing agency",
+    "social media marketing",
+    "media marketing",
+    "content marketing",
+    "video production",
+    "performance marketing",
+    "lead generation",
+    "B2B marketing for small companies",
+    "marketing for startups",
+    "marketing for manufacturers",
+    "software for manufacturing",
     "custom software development",
-    "learning management system development",
     "LMS development",
     "employee onboarding software",
     "AI solutions for business",
-    "AI integration",
     "business automation",
-    "IoT solutions",
-    "digital marketing",
-    "influencer marketing",
-    "website development",
-    "maintenance and support",
   ],
 };
 
@@ -61,7 +67,11 @@ function waText(service?: string) {
     "",
   ];
   if (service) lines.push(`I am interested in: ${service}`);
-  lines.push("Business need: [write your business need here]", "", "Name: [your name]");
+  lines.push(
+    "Business need: [write your business need here]",
+    "",
+    "Name: [your name]",
+  );
   return encodeURIComponent(lines.join("\n"));
 }
 
@@ -96,43 +106,112 @@ export type IconName =
   | "shield"
   | "book"
   | "users"
-  | "sparkles";
+  | "sparkles"
+  | "video"
+  | "target"
+  | "factory"
+  | "rocket";
 
-export const services: {
+type Offer = {
   icon: IconName;
   title: string;
   text: string;
   ask: string;
-}[] = [
+  featured?: boolean;
+};
+
+// Who we work with. Each card points to the section built for them.
+export const audiences = [
   {
-    icon: "globe",
-    title: "Online presence",
-    text: "Websites, apps and online stores that make your business easy to find, easy to trust and easy to buy from.",
-    ask: "Online presence (website, app or online store)",
+    icon: "rocket" as IconName,
+    eyebrow: "Need more customers?",
+    title: "Small companies & startups",
+    text: "Software companies , growing manufacturers and startups that need to be seen, trusted and chosen by the right buyers.",
+    points: [
+      "Influencer campaigns",
+      "Social media & content",
+      "Ads & lead generation",
+    ],
+    href: "/marketing",
+    cta: "See marketing services",
   },
   {
+    icon: "factory" as IconName,
+    eyebrow: "Need software?",
+    title: "Manufacturers & non-IT startups",
+    text: "You know your business, not code. We build the software you need, explain it in plain language and look after it after launch.",
+    points: ["Custom business software", "LMS & onboarding", "AI & automation"],
+    href: "/software",
+    cta: "See software services",
+  },
+];
+
+// Main offer.
+export const marketing: Offer[] = [
+  {
+    icon: "star",
+    title: "Influencer marketing",
+    text: "We find creators your buyers already follow and trust, then plan and run the whole campaign, from brief to final report.",
+    ask: "Influencer marketing",
+    featured: true,
+  },
+  {
+    icon: "megaphone",
+    title: "Social media & content",
+    text: "Regular posts, reels and stories that keep your brand in front of customers, written and designed for you.",
+    ask: "Social media and content",
+  },
+  {
+    icon: "target",
+    title: "Ads & lead generation",
+    text: "Ads on Google and social media aimed at people ready to buy, so your spend turns into enquiries, not just views.",
+    ask: "Ads and lead generation",
+  },
+  {
+    icon: "video",
+    title: "Video & media production",
+    text: "Product videos, factory and team stories, and short-form clips that explain what you do and why it matters.",
+    ask: "Video and media production",
+  },
+  {
+    icon: "users",
+    title: "B2B & LinkedIn marketing",
+    text: "For software firms and manufacturers selling to other businesses: a stronger LinkedIn presence and content that wins trust.",
+    ask: "B2B and LinkedIn marketing",
+  },
+  {
+    icon: "globe",
+    title: "Website & Google presence",
+    text: "A fast website and a strong Google profile, so people who hear about you can find you, trust you and get in touch.",
+    ask: "Website and Google presence",
+  },
+];
+
+// Second offer, for manufacturers and non-IT startups.
+export const software: Offer[] = [
+  {
     icon: "code",
-    title: "Software solutions for business",
-    text: "Software built around how you work: billing, stock, bookings, customer records and more, running safely in the cloud.",
-    ask: "Software solutions for my business",
+    title: "Custom business software",
+    text: "Software built around how you work: billing, stock, orders, customer records and more, running safely in the cloud.",
+    ask: "Custom software for my business",
+  },
+  {
+    icon: "factory",
+    title: "Software for manufacturing",
+    text: "Track production, inventory, quality checks and dispatch in one place, instead of spreadsheets and paper.",
+    ask: "Software for my manufacturing business",
   },
   {
     icon: "book",
     title: "LMS and learning platforms",
-    text: "Create a learning management system for your courses or team training, with organized lessons, learner progress and reporting.",
+    text: "A learning platform for your courses or team training, with organized lessons, learner progress and reporting.",
     ask: "LMS and learning platform development",
   },
   {
     icon: "users",
     title: "Onboarding tools",
-    text: "Make employee or customer onboarding easier with guided steps, digital forms, useful resources and clear progress tracking.",
+    text: "Make employee or customer onboarding easier with guided steps, digital forms and clear progress tracking.",
     ask: "Onboarding tools for my business",
-  },
-  {
-    icon: "sparkles",
-    title: "Practical AI for business",
-    text: "Find useful ways to bring AI into your business, from automating routine tasks to building AI features into your existing tools.",
-    ask: "AI solutions for my business",
   },
   {
     icon: "bolt",
@@ -143,35 +222,23 @@ export const services: {
   {
     icon: "chip",
     title: "IoT solutions",
-    text: "Smart, connected devices and sensors that let you keep an eye on machines, stock, deliveries or energy use, right from your phone.",
+    text: "Connected sensors that let you keep an eye on machines, stock, deliveries or energy use, right from your phone.",
     ask: "IoT solutions",
-  },
-  {
-    icon: "megaphone",
-    title: "Digital marketing",
-    text: "Get seen by the right people on Google and social media, with ads and content that turn visitors into paying customers.",
-    ask: "Digital marketing",
-  },
-  {
-    icon: "star",
-    title: "Influencer marketing support",
-    text: "We find the right influencers for your brand and run the campaign, so your business gets in front of new audiences who are ready to buy.",
-    ask: "Influencer marketing support",
   },
 ];
 
 export const shifts = [
   {
     title: "They search before they call",
-    text: "People look you up, compare and read before they decide. If you are hard to find, they simply choose someone who isn't.",
+    text: "Buyers look you up, compare and read before they decide. If you are hard to find, they choose someone who isn't.",
   },
   {
     title: "They trust who they see",
-    text: "Customers follow the brands that show up in their feeds and the influencers they trust. If they never see you, they buy from someone they have seen.",
+    text: "People follow the brands in their feeds and the creators they trust. If they never see you, they buy from someone they have seen.",
   },
   {
-    title: "Slow, manual work holds you back",
-    text: "While some teams still copy data by hand, others let software solutions do it for them, and spend that time winning customers.",
+    title: "Small teams can win too",
+    text: "You don't need a big budget to compete. The right influencers, content and ads put a small company in front of the right buyers.",
   },
 ];
 
@@ -202,12 +269,12 @@ export const pillars = [
     text: "Clear quotes with no hidden extras. Big-company quality, at a price that makes sense for businesses of any size.",
   },
   {
-    title: "Software solutions that just work",
-    text: "We build it properly and test it carefully, so it does exactly what your business needs, today and as you grow.",
+    title: "Focused on real results",
+    text: "Campaigns aimed at enquiries and sales, not just likes. Software that does exactly what your business needs, today and as you grow.",
   },
   {
     title: "Support that doesn't end at launch",
-    text: "Many companies hand it over and disappear. We stay: fixing problems, making updates and helping you improve it for as long as you need us.",
+    text: "Many agencies hand it over and disappear. We stay: improving campaigns, fixing problems, making updates and helping you grow for as long as you need us.",
     highlight: true,
   },
 ];
@@ -215,19 +282,19 @@ export const pillars = [
 export const steps = [
   {
     title: "Tell us what you need",
-    text: "Send a quick email or WhatsApp message. No technical words needed, just tell us your goal.",
+    text: "Send a quick email or WhatsApp message. More customers or smoother operations, just tell us your goal.",
   },
   {
     title: "We explain and quote",
     text: "We walk you through the options in plain language and give you a clear, fair price.",
   },
   {
-    title: "We build, you review",
-    text: "You see progress along the way and tell us what to change, so the result is what you wanted.",
+    title: "We create, you review",
+    text: "You approve every campaign, post and feature along the way, so the result is what you wanted.",
   },
   {
-    title: "We launch, then look after it",
-    text: "We take it live and stay on hand to keep everything running smoothly as you grow.",
+    title: "We launch, then keep improving",
+    text: "We go live, track what works and keep improving it as your business grows.",
   },
 ];
 

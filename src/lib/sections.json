@@ -1,5 +1,7 @@
 {
-  "services": ["services", "solutions"],
+  "who": ["who-we-help"],
+  "marketing": ["marketing", "services"],
+  "software": ["software", "solutions"],
   "ai": ["ai"],
   "work": ["work", "our-work"],
   "why": ["why", "why-us"],

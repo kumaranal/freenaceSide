@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/lib/site";
 
-export const alt = `${site.name} - ${site.tagline}: software, LMS, onboarding and AI solutions`;
+export const alt = `${site.name} - ${site.tagline}: digital, media and influencer marketing, plus software`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -45,10 +45,10 @@ export default function OpengraphImage() {
             letterSpacing: -2,
           }}
         >
-          Your business deserves to shine online.
+          Get seen, trusted and chosen.
         </div>
         <div style={{ fontSize: 30, color: "#A9B4C8" }}>
-          Software · LMS · Onboarding · AI · Automation
+          Digital Media Marketing · Influencer Marketing · Software
         </div>
       </div>
     </div>,

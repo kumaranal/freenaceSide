@@ -4,13 +4,15 @@ import SectionRouter from "@/components/SectionRouter";
 import ThemeToggle from "@/components/ThemeToggle";
 import {
   aiUses,
+  audiences,
   clients,
   contactProps,
   mailFor,
+  marketing,
   pillars,
-  services,
   shifts,
   site,
+  software,
   steps,
   telHref,
   waFor,
@@ -37,7 +39,7 @@ const jsonLd = {
       name: site.name,
       url: `${site.url}/`,
       description:
-        "Software solutions company offering custom business software, LMS and learning platforms, onboarding tools, practical AI, automation, IoT and digital marketing, with ongoing maintenance and support.",
+        "Digital, media and influencer marketing agency for small companies, startups and manufacturers, also offering custom business software, LMS, onboarding tools, practical AI and automation, with ongoing support.",
       email: site.email,
       telephone: site.phone,
       slogan: `${site.name} - ${site.tagline}`,
@@ -46,7 +48,8 @@ const jsonLd = {
         "@type": "OfferCatalog",
         name: "Services",
         itemListElement: [
-          ...services.map((s) => s.title),
+          ...marketing.map((s) => s.title),
+          ...software.map((s) => s.title),
           "Maintenance and support",
         ].map((name) => ({
           "@type": "Offer",
@@ -56,6 +59,74 @@ const jsonLd = {
     },
   ],
 };
+
+const h2Style = {
+  fontSize: "clamp(32px,4vw,54px)",
+  lineHeight: 1.05,
+  letterSpacing: "-.03em",
+  fontWeight: 700,
+  textWrap: "balance",
+} as const;
+
+function OfferGrid({ items }: { items: typeof marketing }) {
+  return (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fit,minmax(min(320px,100%),1fr))",
+        gap: 20,
+      }}
+    >
+      {items.map((s) => (
+        <article
+          className="card rv"
+          key={s.title}
+          style={
+            s.featured
+              ? { borderColor: "var(--accent)", background: "var(--accentbg2)" }
+              : undefined
+          }
+        >
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 12,
+            }}
+          >
+            <div className="icon-tile">
+              <Icon name={s.icon} />
+            </div>
+            {s.featured && (
+              <span
+                className="mono"
+                style={{ color: "var(--accent)", fontSize: 11 }}
+              >
+                Most requested
+              </span>
+            )}
+          </div>
+          <h3
+            className="disp"
+            style={{
+              margin: "8px 0 0",
+              fontSize: 24,
+              lineHeight: 1.15,
+              letterSpacing: "-.02em",
+            }}
+          >
+            {s.title}
+          </h3>
+          <p style={{ margin: 0, color: "var(--muted)" }}>{s.text}</p>
+          <a className="more" {...contactProps(s.ask)}>
+            Ask about this <Icon name="arrow" sw={2} />
+          </a>
+        </article>
+      ))}
+    </div>
+  );
+}
 
 export default function Home() {
   return (
@@ -133,8 +204,11 @@ export default function Home() {
             aria-label="Primary"
             style={{ display: "flex", gap: 32 }}
           >
-            <a className="nav-link" href="/services">
-              Solutions
+            <a className="nav-link" href="/marketing">
+              Marketing
+            </a>
+            <a className="nav-link" href="/software">
+              Software
             </a>
             <a className="nav-link" href="/ai">
               AI
@@ -144,9 +218,6 @@ export default function Home() {
             </a>
             <a className="nav-link" href="/why">
               Why us
-            </a>
-            <a className="nav-link" href="/process">
-              How it works
             </a>
             <a className="nav-link" href="/contact">
               Contact
@@ -202,7 +273,7 @@ export default function Home() {
                   color: "var(--accent)",
                 }}
               >
-                Software · LMS · Onboarding · AI
+                Digital Media Marketing · Influencer Marketing · Software
               </p>
               <h1
                 className="disp hl"
@@ -216,8 +287,8 @@ export default function Home() {
                   textWrap: "balance",
                 }}
               >
-                Everything your business needs to{" "}
-                <span className="gt">shine online.</span>
+                Get your business <span className="gt">seen, trusted</span> and
+                chosen.
               </h1>
               <p
                 className="hl"
@@ -230,11 +301,10 @@ export default function Home() {
                   textWrap: "pretty",
                 }}
               >
-                From custom software, learning platforms and onboarding tools to
-                practical AI and automation, we build digital solutions that
-                help your business work smarter. Best of all, we don&apos;t
-                disappear after launch—we&apos;re here to support your growth
-                for the long haul.
+                We help small companies, startups and manufacturers reach the
+                right buyers with influencer campaigns, social media, content
+                and ads. And when you&apos;re ready to run smarter, we build the
+                software and AI too.
               </p>
               <div
                 className="hl"
@@ -245,9 +315,12 @@ export default function Home() {
                   gap: 14,
                 }}
               >
-                <a className="btn btn-primary" {...contactProps()}>
-                  <Icon name="mail" sw={2} />
-                  Tell us what you need
+                <a
+                  className="btn btn-primary"
+                  {...contactProps("Digital and influencer marketing")}
+                >
+                  <Icon name="megaphone" sw={2} />
+                  Grow my business
                   <span className="go">
                     <Icon name="arrow" sw={2} />
                   </span>
@@ -323,20 +396,15 @@ export default function Home() {
                         fontSize: 11,
                       }}
                     >
-                      From local to global
+                      Your growth, live
                     </span>
                   </div>
                   <div style={{ padding: 24, display: "grid", gap: 20 }}>
                     {[
-                      ["Online presence", "Live", 5, 0],
-                      ["Software solutions", "Running", 6.5, 0.4],
-                      ["LMS, onboarding & AI", "Working smarter", 4.2, 0.8],
-                      [
-                        "Digital & influencer marketing",
-                        "Reaching customers",
-                        7.5,
-                        1.2,
-                      ],
+                      ["Influencer campaign", "Live", 7.5, 0],
+                      ["Social media & content", "Posting", 5, 0.4],
+                      ["Ads & lead generation", "Bringing leads", 6.5, 0.8],
+                      ["Software & AI", "Running smoothly", 4.2, 1.2],
                     ].map(([label, status, d, delay]) => (
                       <div key={label as string}>
                         <div
@@ -422,7 +490,7 @@ export default function Home() {
                 fontSize: 12,
               }}
             >
-              Our developers have worked for
+              Our teams have worked for
             </h2>
           </div>
           <div className="marquee">
@@ -436,6 +504,103 @@ export default function Home() {
                 <div className="client dup" aria-hidden="true" key={`d-${c}`}>
                   {c}
                 </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* WHO WE HELP */}
+        <section
+          id="who"
+          aria-labelledby="who-h"
+          style={{
+            background: "var(--bg)",
+            color: "var(--fg)",
+            padding: "clamp(72px,9vw,120px) 0",
+          }}
+        >
+          <div className="wrap">
+            <div className="rv" style={{ maxWidth: 760, marginBottom: 48 }}>
+              <p
+                className="mono"
+                style={{ margin: "0 0 16px", color: "var(--accent)" }}
+              >
+                Who we help
+              </p>
+              <h2 id="who-h" className="disp" style={{ margin: 0, ...h2Style }}>
+                Built for small teams with <span className="gt">big goals</span>
+              </h2>
+            </div>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns:
+                  "repeat(auto-fit,minmax(min(420px,100%),1fr))",
+                gap: 24,
+              }}
+            >
+              {audiences.map((a, i) => (
+                <article
+                  className="card rv"
+                  key={a.title}
+                  style={
+                    i === 0
+                      ? {
+                          borderColor: "var(--accent)",
+                          background: "var(--accentbg2)",
+                        }
+                      : undefined
+                  }
+                >
+                  <div className="icon-tile">
+                    <Icon name={a.icon} />
+                  </div>
+                  <p
+                    className="mono"
+                    style={{ margin: "8px 0 0", color: "var(--accent)" }}
+                  >
+                    {a.eyebrow}
+                  </p>
+                  <h3
+                    className="disp"
+                    style={{
+                      margin: 0,
+                      fontSize: 30,
+                      lineHeight: 1.1,
+                      letterSpacing: "-.02em",
+                    }}
+                  >
+                    {a.title}
+                  </h3>
+                  <p style={{ margin: 0, color: "var(--muted)" }}>{a.text}</p>
+                  <ul
+                    style={{
+                      margin: 0,
+                      padding: 0,
+                      listStyle: "none",
+                      display: "flex",
+                      flexWrap: "wrap",
+                      gap: 8,
+                    }}
+                  >
+                    {a.points.map((pt) => (
+                      <li
+                        key={pt}
+                        style={{
+                          padding: "6px 12px",
+                          borderRadius: 99,
+                          border: "1px solid var(--line)",
+                          fontSize: 14,
+                        }}
+                      >
+                        {pt}
+                      </li>
+                    ))}
+                  </ul>
+                  <a className="more" href={a.href}>
+                    {a.cta} <Icon name="arrow" sw={2} />
+                  </a>
+                </article>
               ))}
             </div>
           </div>
@@ -471,8 +636,8 @@ export default function Home() {
                   textWrap: "balance",
                 }}
               >
-                Customers now choose a business on their phone, before they ever
-                call you.
+                Customers now choose who to buy from on their phone, before they
+                ever call you.
               </h2>
             </div>
             <div
@@ -527,11 +692,14 @@ export default function Home() {
                   textWrap: "balance",
                 }}
               >
-                The good news: it is not too late. We will help you catch up,
-                and get ahead.
+                The good news: you don&apos;t need a big budget. You need to be
+                in the right feeds.
               </p>
-              <a className="btn btn-ink" {...contactProps()}>
-                Get started today
+              <a
+                className="btn btn-ink"
+                {...contactProps("Digital and influencer marketing")}
+              >
+                Start my campaign
                 <span className="go">
                   <Icon name="arrow" sw={2} />
                 </span>
@@ -540,10 +708,10 @@ export default function Home() {
           </div>
         </section>
 
-        {/* SOLUTIONS */}
+        {/* MARKETING (main offer) */}
         <section
-          id="services"
-          aria-labelledby="services-h"
+          id="marketing"
+          aria-labelledby="marketing-h"
           style={{
             background: "var(--bg)",
             padding: "clamp(72px,9vw,120px) 0",
@@ -555,22 +723,14 @@ export default function Home() {
                 className="mono"
                 style={{ margin: "0 0 16px", color: "var(--accent)" }}
               >
-                One umbrella, every solution
+                Digital Media Marketing · Influencer Marketing · Software
               </p>
               <h2
-                id="services-h"
+                id="marketing-h"
                 className="disp"
-                style={{
-                  margin: "0 0 18px",
-                  fontSize: "clamp(32px,4vw,54px)",
-                  lineHeight: 1.05,
-                  letterSpacing: "-.03em",
-                  fontWeight: 700,
-                  textWrap: "balance",
-                }}
+                style={{ margin: "0 0 18px", ...h2Style }}
               >
-                Everything your business needs to{" "}
-                <span className="gt">grow</span>
+                Marketing that brings you <span className="gt">customers</span>
               </h2>
               <p
                 style={{
@@ -580,42 +740,91 @@ export default function Home() {
                   textWrap: "pretty",
                 }}
               >
-                No juggling different agencies. No technical knowledge needed.
-                Tell us what you want to achieve, and we take care of the rest.
+                For small software companies, growing manufacturers and
+                startups. We plan it, create it, run it and show you what is
+                working, so you can focus on your business.
               </p>
             </div>
 
+            <OfferGrid items={marketing} />
+
             <div
+              className="rv"
               style={{
-                display: "grid",
-                gridTemplateColumns:
-                  "repeat(auto-fit,minmax(min(320px,100%),1fr))",
-                gap: 20,
+                marginTop: 36,
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
+                gap: "16px 28px",
               }}
             >
-              {services.map((s) => (
-                <article className="card rv" key={s.title}>
-                  <div className="icon-tile">
-                    <Icon name={s.icon} />
-                  </div>
-                  <h3
-                    className="disp"
-                    style={{
-                      margin: "8px 0 0",
-                      fontSize: 24,
-                      lineHeight: 1.15,
-                      letterSpacing: "-.02em",
-                    }}
-                  >
-                    {s.title}
-                  </h3>
-                  <p style={{ margin: 0, color: "var(--muted)" }}>{s.text}</p>
-                  <a className="more" {...contactProps(s.ask)}>
-                    Ask about this <Icon name="arrow" sw={2} />
-                  </a>
-                </article>
-              ))}
+              <p
+                className="disp"
+                style={{
+                  margin: 0,
+                  fontSize: "clamp(20px,2.2vw,26px)",
+                  fontWeight: 700,
+                  letterSpacing: "-.02em",
+                }}
+              >
+                Not sure where to start? We&apos;ll suggest a plan for your
+                budget.
+              </p>
+              <a
+                className="btn btn-primary"
+                {...contactProps("A marketing plan for my business")}
+              >
+                Get a marketing plan
+                <span className="go">
+                  <Icon name="arrow" sw={2} />
+                </span>
+              </a>
             </div>
+          </div>
+        </section>
+
+        {/* SOFTWARE (second offer) */}
+        <section
+          id="software"
+          aria-labelledby="software-h"
+          style={{
+            background: "var(--bg2)",
+            color: "var(--fg)",
+            padding: "clamp(72px,9vw,120px) 0",
+            borderTop: "1px solid var(--line2)",
+          }}
+        >
+          <div className="wrap">
+            <div className="rv" style={{ maxWidth: 760, marginBottom: 56 }}>
+              <p
+                className="mono"
+                style={{ margin: "0 0 16px", color: "var(--accent)" }}
+              >
+                For manufacturers &amp; non-IT startups
+              </p>
+              <h2
+                id="software-h"
+                className="disp"
+                style={{ margin: "0 0 18px", ...h2Style }}
+              >
+                Software, without needing a{" "}
+                <span className="gt">tech team</span>
+              </h2>
+              <p
+                style={{
+                  margin: 0,
+                  fontSize: 18,
+                  color: "var(--muted)",
+                  textWrap: "pretty",
+                }}
+              >
+                No technical knowledge needed. Tell us how your business runs
+                today, and we build the tools that make it faster, simpler and
+                easier to grow.
+              </p>
+            </div>
+
+            <OfferGrid items={software} />
 
             <div
               className="rv"
@@ -661,7 +870,7 @@ export default function Home() {
                       letterSpacing: "-.02em",
                     }}
                   >
-                    And with every solution: maintenance and support
+                    And with all software: maintenance and support
                   </h3>
                   <p style={{ margin: 0, color: "var(--muted)" }}>
                     If something needs changing, or you just need help, we are a
@@ -1224,6 +1433,28 @@ export default function Home() {
                 message already written. You only add a line about your business
                 need and press send.
               </p>
+              <div
+                style={{
+                  marginTop: 28,
+                  display: "flex",
+                  flexWrap: "wrap",
+                  justifyContent: "center",
+                  gap: 14,
+                }}
+              >
+                <a
+                  className="btn btn-primary"
+                  {...contactProps("Digital and influencer marketing")}
+                >
+                  <Icon name="megaphone" sw={2} />I need marketing
+                </a>
+                <a
+                  className="btn btn-ghost"
+                  {...contactProps("Software for my business")}
+                >
+                  <Icon name="code" sw={2} />I need software
+                </a>
+              </div>
             </div>
             <div
               style={{
@@ -1417,17 +1648,20 @@ export default function Home() {
               }}
             >
               <em>{site.name}</em> means &ldquo;{site.meaning.toLowerCase()}
-              &rdquo;. Software solutions, automation, IoT, digital and
-              influencer marketing. Everything your business needs to grow,
-              under one umbrella.
+              &rdquo;. Digital, media and influencer marketing for small
+              companies, startups and manufacturers, plus software and AI to
+              help them grow.
             </p>
           </div>
           <nav
             aria-label="Footer"
             style={{ display: "flex", flexDirection: "column" }}
           >
-            <a className="flink" href="/services">
-              Solutions
+            <a className="flink" href="/marketing">
+              Marketing
+            </a>
+            <a className="flink" href="/software">
+              Software
             </a>
             <a className="flink" href="/why">
               Why us
